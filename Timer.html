@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fancy Timer</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #000;
+      font-family: 'Poppins', sans-serif;
+      color: #fff;
+    }
+
+    .container {
+      text-align: center;
+    }
+
+    .circle {
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      border: 10px solid #00f;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 20px auto;
+      font-size: 2.5rem;
+      font-weight: bold;
+      position: relative;
+      box-shadow: 0 0 20px #00f, 0 0 40px #00f;
+    }
+
+    input {
+      padding: 10px;
+      border-radius: 8px;
+      border: 2px solid #00f;
+      background: #111;
+      color: #0af;
+      font-size: 1rem;
+      text-align: center;
+      outline: none;
+      margin-bottom: 15px;
+      width: 180px;
+      box-shadow: 0 0 10px #00f;
+    }
+
+    input::placeholder {
+      color: #0af;
+      opacity: 0.7;
+    }
+
+    button {
+      padding: 10px 20px;
+      margin: 8px;
+      border: none;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #001a33, #0044cc);
+      color: #fff;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+      box-shadow: 0 0 15px #0044cc;
+    }
+
+    button:hover {
+      background: linear-gradient(135deg, #0044cc, #0088ff);
+      box-shadow: 0 0 25px #0088ff, 0 0 40px #00f;
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Fancy Timer</h1>
+    <input type="number" id="timeInput" placeholder="Enter minutes (for countdown)">
+    <div class="circle" id="display">00:00</div>
+    <button onclick="startTimer()">Start</button>
+    <button onclick="resetTimer()">Reset</button>
+  </div>
+
+  <script>
+    let timer;
+    let totalTime = 0;
+    let isCountdown = false;
+    let running = false;
+
+    function startTimer() {
+      clearInterval(timer);
+      const input = document.getElementById("timeInput").value;
+
+      if (input && input > 0) {
+        // Countdown mode
+        totalTime = input * 60;
+        isCountdown = true;
+      } else {
+        // Stopwatch mode
+        totalTime = 0;
+        isCountdown = false;
+      }
+
+      running = true;
+      updateDisplay();
+
+      timer = setInterval(() => {
+        if (isCountdown) {
+          if (totalTime > 0) {
+            totalTime--;
+            updateDisplay();
+          } else {
+            clearInterval(timer);
+            running = false;
+            document.getElementById("display").textContent = "Time’s Up!";
+          }
+        } else {
+          // Stopwatch just keeps going up
+          totalTime++;
+          updateDisplay();
+        }
+      }, 1000);
+    }
+
+    function resetTimer() {
+      clearInterval(timer);
+      running = false;
+      totalTime = 0;
+      document.getElementById("display").textContent = "00:00";
+    }
+
+    function updateDisplay() {
+      let minutes = Math.floor(totalTime / 60);
+      let seconds = totalTime % 60;
+      document.getElementById("display").textContent =
+        `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+    }
+  </script>
+</body>
+</html>
